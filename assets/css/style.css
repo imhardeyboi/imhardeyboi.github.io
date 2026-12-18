@@ -481,12 +481,12 @@ footer {
 
 .footer-inner {
   max-width: 1200px;
-  margin: 0 auto 1.5rem;
+  margin: 0 auto;
   display: flex;
   flex-wrap: wrap;
-  gap: 2rem;
-  align-items: flex-start;
-  justify-content: space-between;
+  gap: .75rem 1.5rem;
+  align-items: center;
+  justify-content: center;
 }
 
 .footer-brand strong {
@@ -520,7 +520,6 @@ footer .socials a {
 footer .socials a:hover { color: var(--accent); }
 
 .footer-copy {
-  text-align: center;
   margin: 0;
   color: rgba(255, 255, 255, .65);
   font-size: .85rem;
@@ -685,7 +684,7 @@ footer .socials a:hover { color: var(--accent); }
 
   .fact-row li { flex: 1 1 auto; }
 
-  .footer-inner { flex-direction: column; gap: 1.25rem; }
+  .footer-inner { gap: .75rem 1rem; }
 
   .btn { min-height: 44px; }
 }
