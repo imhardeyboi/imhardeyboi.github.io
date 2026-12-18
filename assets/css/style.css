@@ -483,10 +483,11 @@ footer {
   max-width: 1200px;
   margin: 0 auto;
   display: flex;
-  flex-wrap: wrap;
-  gap: .75rem 1.5rem;
+  flex-direction: column;
+  gap: .9rem;
   align-items: center;
   justify-content: center;
+  text-align: center;
 }
 
 .footer-brand strong {
@@ -501,6 +502,7 @@ footer {
   flex-wrap: wrap;
   gap: 1.25rem;
   align-items: center;
+  justify-content: center;
 }
 
 .footer-links a {
@@ -684,7 +686,7 @@ footer .socials a:hover { color: var(--accent); }
 
   .fact-row li { flex: 1 1 auto; }
 
-  .footer-inner { gap: .75rem 1rem; }
+  .footer-inner { gap: .75rem; }
 
   .btn { min-height: 44px; }
 }
