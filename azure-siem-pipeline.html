@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Azure SIEM Pipeline | Adebayo</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/theme.css">
+  <link rel="stylesheet" href="assets/css/interactive.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+<header class="navbar">
+  <a href="index.html" class="logo"><span class="logo-mark"><i class="fas fa-shield-halved"></i></span>Adebayo<span class="logo-dot">.</span></a>
+  <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
+  <nav id="site-nav">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="projects.html" class="active">Projects</a>
+    <a href="resume.html">Resume</a>
+    <a href="blog.html">Blog</a>
+    <a href="contact.html">Contact</a>
+    <button id="theme-toggle" type="button">🌙 Dark</button>
+  </nav>
+</header>
+
+<main class="page">
+  <section class="page-header">
+    <h1>Cloud Visibility Architecture: Engineering an Azure SIEM Pipeline</h1>
+    <p>Designing and implementing a cloud-based security monitoring architecture in Microsoft Azure — Windows and Ubuntu endpoints, Log Analytics, Microsoft Sentinel, Azure Monitor Agent, Data Collection Rules, and KQL verification.</p>
+  </section>
+
+  <section>
+    <h2>Project Overview</h2>
+    <p>This project designed and implemented a cloud-based security monitoring architecture using Microsoft Azure. Windows and Ubuntu virtual machines were deployed and integrated with a Log Analytics workspace, and Microsoft Sentinel was enabled to provide centralized security monitoring and analysis. Azure Monitor Agent (AMA) was deployed to both endpoints to collect Azure Activity Logs, Windows Security Events, and Ubuntu Syslog data. Data Collection Rules (DCRs) were configured to manage and optimize log collection, and KQL queries confirmed successful ingestion of security telemetry from both virtual machines.</p>
+    <p>The project established a foundational cloud SOC monitoring pipeline supporting security analytics, threat hunting, and incident investigation.</p>
+    <p>View project files on GitHub: <a href="https://github.com/imhardeyboi/imhardeyboi.github.io/tree/main/projects/azure-siem-pipeline">https://github.com/imhardeyboi/imhardeyboi.github.io/tree/main/projects/azure-siem-pipeline</a></p>
+    <ul>
+      <li>Azure infrastructure deployment — Resource Group, Windows and Ubuntu VMs, VNet, NSG</li>
+      <li>Log Analytics workspace and Microsoft Sentinel deployment</li>
+      <li>Azure Monitor Agent telemetry collection from both endpoints</li>
+      <li>Data Collection Rules for Windows Security Events and Ubuntu Syslog</li>
+      <li>KQL verification of end-to-end log ingestion</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Azure Infrastructure Deployment</h2>
+    <p>A free Azure subscription was created, followed by a dedicated Resource Group named "Omega" to logically organize all project resources and simplify lifecycle management. A Windows VM (omegawindows1) and an Ubuntu VM (OmegaUbuntu) were deployed in the same region as the monitored endpoints, with administrator accounts configured and an inbound port rule for RDP (3389).</p>
+    <ul>
+      <li>Networking resources — Virtual Network (VNet), subnet, public IP address, and Network Interface Card (NIC) — were provisioned during deployment.</li>
+      <li>Network Security Group (NSG) rules were reviewed and configured to restrict unnecessary inbound access while allowing administrative connectivity for management.</li>
+      <li>Connectivity testing confirmed successful access to the virtual machine using Remote Desktop Protocol (RDP).</li>
+    </ul>
+    <p>This established the foundational infrastructure required for centralized monitoring and security analytics.</p>
+  </section>
+
+  <section>
+    <h2>Log Analytics and Microsoft Sentinel</h2>
+    <p>A Log Analytics Workspace named "OmegLAW" was provisioned as the primary repository for security telemetry collected from monitored resources. Microsoft Sentinel was then enabled on the workspace, providing the centralized security information and event management (SIEM) platform used to aggregate, correlate, and analyze collected security events.</p>
+    <p>The result is a cloud-native monitoring architecture supporting centralized log collection, security event correlation, threat hunting activities, incident investigation, and security analytics.</p>
+  </section>
+
+  <section>
+    <h2>Telemetry Collection with Azure Monitor Agent</h2>
+    <p>Azure Monitor Agent (AMA) was deployed on both virtual machines and associated with the Log Analytics Workspace, securely transmitting monitoring data to Azure services. Three telemetry sources were configured:</p>
+    <ul>
+      <li><strong>Azure Activity</strong> logs — audit logs from Azure resources for monitoring and investigating security threats, troubleshooting problems, and regulatory compliance.</li>
+      <li><strong>Windows Security Events</strong> — security events from the Windows VM ingested into the unified platform.</li>
+      <li><strong>Ubuntu Syslog</strong> — centralized log collection from the Ubuntu VM for monitoring, analysis, and compliance.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Data Collection Rules</h2>
+    <p>To optimize log collection and reduce unnecessary ingestion costs, Data Collection Rules (DCRs) were configured on both VMs:</p>
+    <ul>
+      <li><strong>Windows VM:</strong> DCR configured to collect all Windows security event logs.</li>
+      <li><strong>Ubuntu VM:</strong> DCR configured to collect the LOG_ALERT, LOG_AUDIT, LOG_AUTH, LOG_SYSLOG, and LOG_USER facilities.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>KQL Verification</h2>
+    <p>KQL queries in Microsoft Sentinel confirmed successful ingestion from both endpoints: 10 Windows security events and 10 Ubuntu system events generated in the previous 24 hours were returned, verifying the end-to-end pipeline from endpoint to SIEM.</p>
+    <p><strong>Key outcome:</strong> a working cloud SOC monitoring pipeline — endpoints generating telemetry, agents collecting it, DCRs governing what is ingested, and Sentinel ready for analytics, threat hunting, and incident investigation.</p>
+  </section>
+
+  <section>
+    <h2>Recommendations</h2>
+    <ul>
+      <li><strong>Expand telemetry:</strong> implement additional Data Collection Rules to collect process creation events, PowerShell logs, Windows Defender telemetry, and security audit logs.</li>
+      <li><strong>Refine detections:</strong> continue developing KQL-based threat hunting queries to expand detection coverage.</li>
+      <li><strong>Control cost:</strong> monitor ingestion performance and volume to maintain effective, cost-efficient security operations.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Skills Demonstrated</h2>
+    <ul class="skills-list">
+      <li>Microsoft Azure infrastructure deployment (Resource Groups, Virtual Machines, VNet, NSG)</li>
+      <li>Log Analytics workspace design and management</li>
+      <li>Microsoft Sentinel SIEM deployment</li>
+      <li>Azure Monitor Agent (AMA) deployment</li>
+      <li>Data Collection Rules (DCRs) for Windows Security Events and Linux Syslog</li>
+      <li>KQL querying for log verification and threat hunting foundations</li>
+      <li>Cloud SOC monitoring architecture</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Real-World Relevance</h2>
+    <p>Cloud workloads need the same visibility as on-premises systems, and Microsoft Sentinel is one of the most widely deployed cloud SIEM platforms in enterprise SOCs. This project demonstrates the practical pipeline skills behind that visibility: provisioning monitored endpoints, designing a Log Analytics workspace, onboarding telemetry with Azure Monitor Agent, governing ingestion with Data Collection Rules, and verifying the whole chain with KQL.</p>
+    <p>The full written report is available on request.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <nav class="footer-links">
+      <a href="projects.html">Projects</a><a href="resume.html">Resume</a><a href="blog.html">Blog</a><a href="contact.html">Contact</a>
+    </nav>
+    <p class="footer-copy">© 2026 Adebayo | Cybersecurity Portfolio</p>
+    <div class="socials">
+      <a href="https://github.com/imhardeyboi" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
+    </div>
+  </div>
+</footer>
+<button id="back-to-top" type="button" aria-label="Back to top">↑</button>
+<script src="assets/js/interactive.js"></script>
+</body>
+</html>
