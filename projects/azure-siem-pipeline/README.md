@@ -64,4 +64,4 @@ KQL queries in Microsoft Sentinel confirmed successful ingestion from both endpo
 - KQL querying for log verification and threat hunting foundations
 - Cloud SOC monitoring architecture
 
-The full written report is available on request.
+📄 [Full report (PDF)](./azure-siem-pipeline-report.pdf)
